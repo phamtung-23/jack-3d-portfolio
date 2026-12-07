@@ -3,6 +3,15 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 import { FadeIn, LiveProjectButton } from './components';
+import project1 from './assets/projects/project-1.webp';
+import project2 from './assets/projects/project-2.webp';
+import project3 from './assets/projects/project-3.webp';
+import project4 from './assets/projects/project-4.webp';
+import project5 from './assets/projects/project-5.webp';
+import project6 from './assets/projects/project-6.webp';
+import project7 from './assets/projects/project-7.webp';
+import project8 from './assets/projects/project-8.webp';
+import project9 from './assets/projects/project-9.webp';
 
 interface Project {
   number: string;
@@ -11,41 +20,34 @@ interface Project {
   col1top: string;
   col1bottom: string;
   col2: string;
+  liveUrl?: string;
 }
 
+// Ảnh nằm ở src/assets/projects/. `liveUrl` để trống thì nút "Live Project" tự ẩn.
 const projects: Project[] = [
   {
     number: '01',
     name: 'Nextlevel Studio',
     category: 'Client',
-    col1top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
-    col1bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
-    col2:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+    col1top: project1,
+    col1bottom: project2,
+    col2: project3,
   },
   {
     number: '02',
     name: 'Aura Brand Identity',
     category: 'Personal',
-    col1top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
-    col2:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    col1top: project4,
+    col1bottom: project5,
+    col2: project6,
   },
   {
     number: '03',
     name: 'Solaris Digital',
     category: 'Client',
-    col1top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
-    col1bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
-    col2:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    col1top: project7,
+    col1bottom: project8,
+    col2: project9,
   },
 ];
 
@@ -87,7 +89,7 @@ const ProjectCard: FC<ProjectCardProps> = ({
             <h3 className="uppercase text-[#D7E2EA] font-medium text-xl md:text-2xl flex-1">
               {project.name}
             </h3>
-            <LiveProjectButton />
+            <LiveProjectButton href={project.liveUrl} />
           </div>
 
           <div className="grid grid-cols-[40%_60%] gap-3 sm:gap-4 items-stretch">
@@ -132,6 +134,7 @@ const ProjectsSection: FC = () => {
   return (
     <section
       ref={ref}
+      id="projects"
       className="bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 relative z-10"
     >
       <FadeIn

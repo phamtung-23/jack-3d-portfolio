@@ -12,7 +12,9 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
-      reactHooks.configs.flat.recommended,
+      // react-hooks v5: bản flat config tên là `recommended-latest`;
+      // `recommended` vẫn là định dạng eslintrc cũ và làm ESLint 9 báo lỗi.
+      reactHooks.configs['recommended-latest'],
       reactRefresh.configs.vite,
     ],
     languageOptions: {

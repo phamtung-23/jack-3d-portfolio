@@ -10,6 +10,13 @@
   box-sizing: border-box;
 }
 
+/* Nav ở hero là link #anchor — cuộn mượt, trừ khi người dùng tắt chuyển động. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html, body, #root {
   background-color: #0C0C0C;
   font-family: 'Kanit', sans-serif;
